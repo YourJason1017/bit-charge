@@ -1,0 +1,428 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		D462A9DD95882F94A2F5211B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "BitChargeApp.swift";
+			sourceTree = "<group>";
+		};
+		4CFB56DF53414AED74E2A4A3 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Campus.swift";
+			sourceTree = "<group>";
+		};
+		58E52BA15892BA106D6F9ACE = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Dashboard.swift";
+			sourceTree = "<group>";
+		};
+		4A7F40D5BE7D702FA0CF975D = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Model.swift";
+			sourceTree = "<group>";
+		};
+		667A1ECBAB3688CD019483D1 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Monitoring.swift";
+			sourceTree = "<group>";
+		};
+		C5336A07893311856CAD9E10 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Network.swift";
+			sourceTree = "<group>";
+		};
+		05879188D2B5C47B7104521B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "PrivateSettings.swift";
+			sourceTree = "<group>";
+		};
+		CF84031D1DD92507E55E1A57 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Secondary.swift";
+			sourceTree = "<group>";
+		};
+		3C6A7262B902D24DBAA19B58 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "SettingsSheets.swift";
+			sourceTree = "<group>";
+		};
+		4E5FAB19A062D6F28293C76E = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "WeChat.swift";
+			sourceTree = "<group>";
+		};
+		768DDFEB17B9E6DDD9209801 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder.assetcatalog";
+			path = "Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		A9E15F058FB793804541FCFA = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.json";
+			path = "stations.json";
+			sourceTree = "<group>";
+		};
+		FCAEE84FE186317A52C1C3FF = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.xml";
+			path = "PrivacyInfo.xcprivacy";
+			sourceTree = "<group>";
+		};
+		9CCF2942FF4C46194B9CAAB8 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.xml";
+			path = "Info.plist";
+			sourceTree = "<group>";
+		};
+		06C6CE262EFD4F188CE91A08 = {
+			isa = "PBXGroup";
+			children = (D462A9DD95882F94A2F5211B, 4CFB56DF53414AED74E2A4A3, 58E52BA15892BA106D6F9ACE, 4A7F40D5BE7D702FA0CF975D, 667A1ECBAB3688CD019483D1, C5336A07893311856CAD9E10, 05879188D2B5C47B7104521B, CF84031D1DD92507E55E1A57, 3C6A7262B902D24DBAA19B58, 4E5FAB19A062D6F28293C76E, 768DDFEB17B9E6DDD9209801, A9E15F058FB793804541FCFA, FCAEE84FE186317A52C1C3FF, 9CCF2942FF4C46194B9CAAB8, );
+			path = "BitCharge";
+			sourceTree = "<group>";
+		};
+		9A7583E5D010DAB94BDB51D3 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "JourneyTests.swift";
+			sourceTree = "<group>";
+		};
+		250DC0739E0D835A6A3AFE1C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "CoreTests.swift";
+			sourceTree = "<group>";
+		};
+		D7F0DD72BEE74DF1BACF21D3 = {
+			isa = "PBXGroup";
+			children = (9A7583E5D010DAB94BDB51D3, 250DC0739E0D835A6A3AFE1C, );
+			path = "Tests";
+			sourceTree = "<group>";
+		};
+		381379EA6D52FC2D916499CD = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.application";
+			path = "BitCharge.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+			includeInIndex = 0;
+		};
+		46B2B8DDFF372AB5BAF4F963 = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.cfbundle";
+			path = "BitChargeUITests.xctest";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+			includeInIndex = 0;
+		};
+		FBDC4F23F93125BBEEAE800C = {
+			isa = "PBXGroup";
+			children = (381379EA6D52FC2D916499CD, 46B2B8DDFF372AB5BAF4F963, );
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		B28B7AF69320201D1CF206EB = {
+			isa = "PBXGroup";
+			children = (06C6CE262EFD4F188CE91A08, D7F0DD72BEE74DF1BACF21D3, FBDC4F23F93125BBEEAE800C, );
+			sourceTree = "<group>";
+		};
+		BFD315016DE16320F7E2120C = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				SDKROOT = "iphoneos";
+				IPHONEOS_DEPLOYMENT_TARGET = "16.0";
+				SWIFT_VERSION = "5.0";
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				ENABLE_STRICT_OBJC_MSGSEND = "YES";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				GCC_C_LANGUAGE_STANDARD = "gnu17";
+				SWIFT_EMIT_LOC_STRINGS = "YES";
+				SWIFT_STRICT_CONCURRENCY = "targeted";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				ONLY_ACTIVE_ARCH = "YES";
+				ENABLE_TESTABILITY = "YES";
+			};
+		};
+		1D8C0C6B1D22EA8C7669B263 = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				SDKROOT = "iphoneos";
+				IPHONEOS_DEPLOYMENT_TARGET = "16.0";
+				SWIFT_VERSION = "5.0";
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				ENABLE_STRICT_OBJC_MSGSEND = "YES";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				GCC_C_LANGUAGE_STANDARD = "gnu17";
+				SWIFT_EMIT_LOC_STRINGS = "YES";
+				SWIFT_STRICT_CONCURRENCY = "targeted";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = "wholemodule";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				ENABLE_NS_ASSERTIONS = "NO";
+				VALIDATE_PRODUCT = "YES";
+			};
+		};
+		314425BAD361EE8153704C56 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (BFD315016DE16320F7E2120C, 1D8C0C6B1D22EA8C7669B263, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		3A77CD648711364E9A877D62 = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				CODE_SIGN_STYLE = "Automatic";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CURRENT_PROJECT_VERSION = "11";
+				MARKETING_VERSION = "4.6";
+				TARGETED_DEVICE_FAMILY = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
+				PRODUCT_BUNDLE_IDENTIFIER = "cn.campus.bitpower";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				INFOPLIST_FILE = "BitCharge/Info.plist";
+				GENERATE_INFOPLIST_FILE = "NO";
+				ENABLE_PREVIEWS = "YES";
+			};
+		};
+		066776A1C212750E8BE506A2 = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				CODE_SIGN_STYLE = "Automatic";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CURRENT_PROJECT_VERSION = "11";
+				MARKETING_VERSION = "4.6";
+				TARGETED_DEVICE_FAMILY = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
+				PRODUCT_BUNDLE_IDENTIFIER = "cn.campus.bitpower";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				INFOPLIST_FILE = "BitCharge/Info.plist";
+				GENERATE_INFOPLIST_FILE = "NO";
+				ENABLE_PREVIEWS = "YES";
+			};
+		};
+		E74637B165740ECB46DC56F6 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (3A77CD648711364E9A877D62, 066776A1C212750E8BE506A2, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		F6821B8640F524BB56BAEE81 = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				CODE_SIGN_STYLE = "Automatic";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CURRENT_PROJECT_VERSION = "11";
+				MARKETING_VERSION = "4.6";
+				TARGETED_DEVICE_FAMILY = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks", );
+				PRODUCT_BUNDLE_IDENTIFIER = "cn.campus.bitpower.UITests";
+				TEST_TARGET_NAME = "BitCharge";
+				GENERATE_INFOPLIST_FILE = "YES";
+			};
+		};
+		471D4E52E2E69B350CD98DF9 = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				CODE_SIGN_STYLE = "Automatic";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				CURRENT_PROJECT_VERSION = "11";
+				MARKETING_VERSION = "4.6";
+				TARGETED_DEVICE_FAMILY = "1";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks", );
+				PRODUCT_BUNDLE_IDENTIFIER = "cn.campus.bitpower.UITests";
+				TEST_TARGET_NAME = "BitCharge";
+				GENERATE_INFOPLIST_FILE = "YES";
+			};
+		};
+		4CED4BC0EAFA38827FC1E3E8 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (F6821B8640F524BB56BAEE81, 471D4E52E2E69B350CD98DF9, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		8880AC501C941D34A06A6CFE = {
+			isa = "PBXBuildFile";
+			fileRef = D462A9DD95882F94A2F5211B;
+		};
+		1B372E390A31EE7A4840EB1A = {
+			isa = "PBXBuildFile";
+			fileRef = 4CFB56DF53414AED74E2A4A3;
+		};
+		598E207236F75BF8857F44D2 = {
+			isa = "PBXBuildFile";
+			fileRef = 58E52BA15892BA106D6F9ACE;
+		};
+		5ADAEEDB36E74D7B4D035742 = {
+			isa = "PBXBuildFile";
+			fileRef = 4A7F40D5BE7D702FA0CF975D;
+		};
+		BDD7AE825B1AEB963CFE47E2 = {
+			isa = "PBXBuildFile";
+			fileRef = 667A1ECBAB3688CD019483D1;
+		};
+		D13B2E4775F5F051C5B8C0E8 = {
+			isa = "PBXBuildFile";
+			fileRef = C5336A07893311856CAD9E10;
+		};
+		188BC516EA2A34906955502E = {
+			isa = "PBXBuildFile";
+			fileRef = 05879188D2B5C47B7104521B;
+		};
+		26DBDA7450ACC34A7CC63B38 = {
+			isa = "PBXBuildFile";
+			fileRef = CF84031D1DD92507E55E1A57;
+		};
+		ED82EB2E390F992139E7FCE0 = {
+			isa = "PBXBuildFile";
+			fileRef = 3C6A7262B902D24DBAA19B58;
+		};
+		47AE2434E63B88A711382B2C = {
+			isa = "PBXBuildFile";
+			fileRef = 4E5FAB19A062D6F28293C76E;
+		};
+		6805EC6AFDAFDBE18E2FF355 = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (8880AC501C941D34A06A6CFE, 1B372E390A31EE7A4840EB1A, 598E207236F75BF8857F44D2, 5ADAEEDB36E74D7B4D035742, BDD7AE825B1AEB963CFE47E2, D13B2E4775F5F051C5B8C0E8, 188BC516EA2A34906955502E, 26DBDA7450ACC34A7CC63B38, ED82EB2E390F992139E7FCE0, 47AE2434E63B88A711382B2C, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0F91A57B11B30F1A7980649D = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6E09A5890FA5229F5C5816E = {
+			isa = "PBXBuildFile";
+			fileRef = 768DDFEB17B9E6DDD9209801;
+		};
+		661D674A8C7F741AC60E01AD = {
+			isa = "PBXBuildFile";
+			fileRef = A9E15F058FB793804541FCFA;
+		};
+		B2C3D640101474B97B8A3958 = {
+			isa = "PBXBuildFile";
+			fileRef = FCAEE84FE186317A52C1C3FF;
+		};
+		2AC7AB26953A78AD46B49603 = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (B6E09A5890FA5229F5C5816E, 661D674A8C7F741AC60E01AD, B2C3D640101474B97B8A3958, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E266409C7CE19BA3A4E2F3B0 = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = E74637B165740ECB46DC56F6;
+			buildPhases = (6805EC6AFDAFDBE18E2FF355, 0F91A57B11B30F1A7980649D, 2AC7AB26953A78AD46B49603, );
+			buildRules = ();
+			dependencies = ();
+			name = "BitCharge";
+			productName = "BitCharge";
+			productReference = 381379EA6D52FC2D916499CD;
+			productType = "com.apple.product-type.application";
+		};
+		D799BAE6088A90139B415FCC = {
+			isa = "PBXContainerItemProxy";
+			containerPortal = 98F54143AB4E86B28C3AFEE0;
+			proxyType = 1;
+			remoteGlobalIDString = E266409C7CE19BA3A4E2F3B0;
+			remoteInfo = "BitCharge";
+		};
+		A5CC8802088F5DB9829D610B = {
+			isa = "PBXTargetDependency";
+			target = E266409C7CE19BA3A4E2F3B0;
+			targetProxy = D799BAE6088A90139B415FCC;
+		};
+		90628576229FEDD5CC11B44F = {
+			isa = "PBXBuildFile";
+			fileRef = 9A7583E5D010DAB94BDB51D3;
+		};
+		AABAA708B6FFD9473B789668 = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (90628576229FEDD5CC11B44F, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E79B4D6CB1F40CE1BC5FF911 = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EAC81807E8DB5953EDDFCBE1 = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A13F7EFFD6A4521A2D71C142 = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = 4CED4BC0EAFA38827FC1E3E8;
+			buildPhases = (AABAA708B6FFD9473B789668, E79B4D6CB1F40CE1BC5FF911, EAC81807E8DB5953EDDFCBE1, );
+			buildRules = ();
+			dependencies = (A5CC8802088F5DB9829D610B, );
+			name = "BitChargeUITests";
+			productName = "BitChargeUITests";
+			productReference = 46B2B8DDFF372AB5BAF4F963;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		98F54143AB4E86B28C3AFEE0 = {
+			isa = "PBXProject";
+			attributes = {
+				BuildIndependentTargetsInParallel = "YES";
+				LastSwiftUpdateCheck = "1600";
+				LastUpgradeCheck = "1600";
+				TargetAttributes = {
+					E266409C7CE19BA3A4E2F3B0 = {
+						CreatedOnToolsVersion = "16.0";
+					};
+					A13F7EFFD6A4521A2D71C142 = {
+						CreatedOnToolsVersion = "16.0";
+						TestTargetID = E266409C7CE19BA3A4E2F3B0;
+					};
+				};
+			};
+			buildConfigurationList = 314425BAD361EE8153704C56;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = ("zh-Hans", "Base", "en", );
+			mainGroup = B28B7AF69320201D1CF206EB;
+			productRefGroup = FBDC4F23F93125BBEEAE800C;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (E266409C7CE19BA3A4E2F3B0, A13F7EFFD6A4521A2D71C142, );
+		};
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0;
+}
