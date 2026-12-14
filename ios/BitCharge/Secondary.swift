@@ -49,7 +49,14 @@ struct FinderView: View {
                 }
             }.scrollDismissesKeyboard(.interactively)
             .navigationTitle("找桩")
-            .toolbar { ToolbarItem(placement:.navigationBarTrailing) { RefreshButton() } }
+            .toolbar {
+                ToolbarItem(placement:.navigationBarTrailing) {
+                    Button { Task { await model.refresh() } } label: {
+                        if model.fetching { ProgressView() }
+                        else { Label("刷新空位",systemImage:"arrow.clockwise") }
+                    }.disabled(model.fetching)
+                }
+            }
             .refreshable { await model.refresh() }
         }
     }

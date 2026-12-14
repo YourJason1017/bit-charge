@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-latest
-    timeout-minutes: 26
+    timeout-minutes: 42
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -20,16 +20,16 @@ jobs:
       - name: Offline tests
         run: bash ios/ci/test.sh
       - name: Compile unsigned iPhone IPA
-        timeout-minutes: 6
+        timeout-minutes: 9
         run: bash ios/ci/build.sh device
       - name: Compile Simulator app
-        timeout-minutes: 6
+        timeout-minutes: 9
         run: bash ios/ci/build.sh simulator
       - name: Boot iPhone Simulator and launch the Release build
-        timeout-minutes: 5
+        timeout-minutes: 15
         run: bash ios/ci/build.sh boot
       - name: Exercise controls and collect offline screenshots
-        timeout-minutes: 8
+        timeout-minutes: 16
         run: bash ios/ci/build.sh ui
       - name: Store verified packages and demo screenshots
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

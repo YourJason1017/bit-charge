@@ -58,7 +58,11 @@ final class Model: ObservableObject {
     }
 
     var known: [Station] { builtins + preferences.extra }
-    var fresh: Bool { snapshot?.fresh(at: now, interval: preferences.interval) == true }
+    var fresh: Bool {
+        // Offline UI fixtures have no live refresh. Real readings must always satisfy their TTL.
+        if demonstration { return snapshot != nil }
+        return snapshot?.fresh(at: now, interval: preferences.interval) == true
+    }
     var watching: Bool { preferences.monitoring }
     var quiet: Bool { preferences.quiet(at: now) }
     var watchLabel: String {

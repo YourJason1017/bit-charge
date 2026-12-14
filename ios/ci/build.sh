@@ -32,6 +32,8 @@ if [[ "$phase" == "all" || "$phase" == "device" ]]; then
     test -x "$app/BitCharge"
     test -f "$app/stations.json"
     test -f "$app/Assets.car"
+    test -f "$app/PrivacyInfo.xcprivacy"
+    test -s "$app/Metadata.appintents/extract.actionsdata"
     test ! -e "$app/embedded.mobileprovision"
     test ! -e "$app/_CodeSignature"
     xcrun vtool -show-build "$app/BitCharge" | tee "$root/logs/device-platform.txt"
@@ -58,14 +60,25 @@ if [[ "$phase" == "all" || "$phase" == "boot" ]]; then
     udid=$(python3 ci/simulator.py)
     echo "Using $udid"
     xcrun simctl boot "$udid" || xcrun simctl list devices booted
-    xcrun simctl bootstatus "$udid" -b
+    # A fresh simulator may spend several minutes in system migration.
+    xcrun simctl bootstatus "$udid" -b | awk '/Finished|Failed|Error|error/ || NR % 120 == 1 {print; fflush()}'
+    if xcrun simctl get_app_container "$udid" cn.campus.bitpower app >/dev/null 2>&1; then
+        echo "Choose a clean test simulator. An existing installation was left untouched."
+        exit 1
+    fi
     xcrun simctl ui "$udid" appearance light
-    xcrun simctl install "$udid" "$sim"
+    # Exercise the exact ZIP given to testers, preserving permissions and the simulator code signature.
+    unpacked=$(mktemp -d "$root/installed.XXXXXX")
+    ditto -x -k "$out/BitCharge-iOS-4.6-simulator.zip" "$unpacked"
+    cmp "$sim/BitCharge" "$unpacked/BitCharge.app/BitCharge"
+    codesign --verify "$unpacked/BitCharge.app"
+    xcrun simctl install "$udid" "$unpacked/BitCharge.app"
     xcrun simctl get_app_container "$udid" cn.campus.bitpower app
     xcrun simctl launch "$udid" cn.campus.bitpower
     # Fail if the actual packaged Release app crashes during launch, before running Debug-only UI fixtures.
     sleep 5
     xcrun simctl terminate "$udid" cn.campus.bitpower
+    echo "Release package launch verified"
     echo "$udid" > "$root/udid"
     xcrun simctl uninstall "$udid" cn.campus.bitpower
 fi
