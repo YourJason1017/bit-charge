@@ -1,0 +1,74 @@
+[
+  {
+    "id": "class1",
+    "name": "5 号教学楼 · 1 号机",
+    "full": "北京理工大学5号教学楼1号机",
+    "hash": "655bb4b0a8077fd76efa88f95ab6509e202df80e2b6541bc399fec5d11aa5c4d",
+    "source": "near",
+    "total": 10
+  },
+  {
+    "id": "class2",
+    "name": "5 号教学楼 · 2 号机",
+    "full": "北京理工大学5号教学楼2号机",
+    "hash": "abb0b9fa9cc437f982345ca6ee4825396d3c41ae43a7e0e47f36e3f29bd5261a",
+    "source": "near",
+    "total": 10
+  },
+  {
+    "id": "class3",
+    "name": "5 号教学楼 · 3 号机",
+    "full": "北京理工大学5号教学楼3号机",
+    "hash": "ffce3b05ccb585f1c88be7c26b524d9eddd05282e1e83289597afedfebced22e",
+    "source": "near",
+    "total": 10
+  },
+  {
+    "id": "class4",
+    "name": "5 号教学楼 · 4 号机",
+    "full": "北京理工大学5号教学楼4号机",
+    "hash": "cfd1fcdf3b522f3b2836fb5ad81843fb37c60410a017c487d6a1c195cc849fa4",
+    "source": "near",
+    "total": 10
+  },
+  {
+    "id": "dorm1",
+    "name": "11 号公寓 · 1 号机",
+    "full": "海淀区北京理工大学学生公寓11号楼1号机",
+    "hash": "989b36668c1624ea550d76681d6efc9306ee7e1b45c6412ff48d4c75511fbff2",
+    "source": "near",
+    "total": 10
+  },
+  {
+    "id": "dorm2",
+    "name": "11 号公寓 · 2 号机",
+    "full": "海淀区北京理工大学学生公寓11号楼2号机",
+    "hash": "9e6406438a1126a9a87b9270b10b6625f67b0d139a067f46bcc89262f334b5a3",
+    "source": "near",
+    "total": 10
+  },
+  {
+    "id": "lab",
+    "name": "信息科学实验楼南侧",
+    "full": "理工大学信息科学实验楼南侧",
+    "hash": "5dea3a845a1c19360dd1f5dc831fbf316f5c81c2874686f8cd053bb0d79c39d5",
+    "source": "near",
+    "total": 10
+  },
+  {
+    "id": "canteen",
+    "name": "教工食堂",
+    "full": "理工大学教工食堂",
+    "hash": "7ca63974965a9ec9b4eb5160c5d0dda5da277927a456a00df41e2e750f0cf177",
+    "source": "mini",
+    "total": 6
+  },
+  {
+    "id": "grad",
+    "name": "研究生教学楼北侧",
+    "full": "理工大学研究生教学楼北侧",
+    "hash": "926c943f9d8be9fc604fa55a1a021c75798f0118512ed171888b0bfd7f2c15cd",
+    "source": "mini",
+    "total": 10
+  }
+]
