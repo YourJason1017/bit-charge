@@ -1,0 +1,3 @@
+<resources>
+    <string name="assist_description">只在手机飞书的「充电桩提醒」群识别新发的充电问题，触发一次问答。助手不读取微信或输入框，不点击、不截图、不上传屏幕内容。随时可以关闭，空位监测、提醒和手动打开微信不受影响。</string>
+</resources>

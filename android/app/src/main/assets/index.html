@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f7fb"><title>北理充电 · 中关村校区</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="theme.css"><script defer src="app.js"></script>
+</head><body>
+<div class="app">
+<header>
+ <div class="brand"><img src="logo.svg" width="37" alt=""><div>北理充电<small>中关村校区</small></div></div>
+ <nav id="nav" aria-label="主导航">
+  <button data-page="overview" class="active"><i data-icon="grid"></i>看空位</button>
+  <button data-page="discover"><i data-icon="search"></i>找桩</button>
+  <button data-page="history"><i data-icon="history"></i>记录</button>
+  <button data-page="settings"><i data-icon="settings"></i>设置</button>
+ </nav>
+ <button class="refresh" id="refresh"><i data-icon="refresh"></i><span>刷新</span></button>
+</header>
+<main>
+ <div id="alert" role="alert" hidden></div>
+ <section id="overview">
+  <div class="hero">
+    <div class="heroInfo"><div class="liveLabel"><span class="led"></span><span id="runText">正在查询</span></div>
+    <div class="count"><strong id="free">–</strong><span>个空位</span></div>
+    <div class="summary" id="summary">等候充电桩数据</div></div>
+    <span id="heroTime" class="heroTime"></span>
+    <img class="scene" alt="" src="campus.svg">
+  </div>
+  <div class="tools"><div class="timeText"><i data-icon="moon"></i><div><b id="quiet">夜间免打扰</b><small id="asof">尚未更新</small></div></div>
+  <button id="power" class="primary"><i data-icon="bell"></i><span>开始监测</span></button></div>
+  <div id="notice" hidden></div>
+  <div id="phoneRun" class="checks" hidden>
+   <button id="monitorInfo"><i data-icon="bell"></i><span>手机提醒<small id="watchFlag"></small></span><i data-icon="arrow"></i></button>
+   <button id="chatInfo"><i data-icon="chat"></i><span><span id="chatTitle">飞书问答</span><small id="queryFlag"></small></span><i data-icon="arrow"></i></button>
+  </div>
+  <div class="heading myStations"><h2 id="overviewTitle">我的充电桩</h2><div class="stationTools"><button id="edit" class="link"><i data-icon="filter"></i>选择设备</button></div></div>
+  <div class="filters" id="filters">
+   <button data-kind="all" class="selected">全部</button>
+   <button data-kind="free">有空位</button>
+   <button data-kind="full">已满</button>
+   <button data-kind="unknown">待核实</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="foot"><span id="note"></span><button class="link" id="copy">复制常用设备链接</button></div>
+ </section>
+ <section id="discover" hidden>
+  <div class="heading"><h2>校园找桩</h2><button class="link" id="findAgain"><i data-icon="refresh"></i>更新列表</button></div>
+  <p class="areaInfo">中关村校区参考点周边 2 公里 · 无需定位</p>
+  <label class="finder"><i data-icon="search"></i><input id="siteQuery" type="search" placeholder="搜索楼名、分区或设备编号" maxlength="64" autocomplete="off"></label>
+  <div id="quick" class="quick">
+   <button data-area="">全部</button><button data-area="新1">新 1</button><button data-area="硕博">硕博公寓</button><button data-area="五教">五教</button><button data-area="@">已关注</button>
+  </div>
+  <div class="heading findMeta"><small id="foundCount"></small><button id="findFree" class="link">只看有空位</button></div>
+  <div class="foundList" id="found"></div>
+  <p class="fine">仅显示北理工校内设备，不含家属区和生活区。距离从校内参考点计算。关注后可在首页查看空位，点「进微信」查看设备。</p>
+ </section>
+ <section id="history" hidden>
+  <div class="heading"><h2>提醒记录</h2><span class="muted">本机最近 40 条</span></div>
+  <div id="events"></div>
+ </section>
+ <section id="settings" hidden>
+  <div class="heading"><h2>监测设置</h2><span id="device" class="muted"></span></div>
+  <div class="columns">
+   <div>
+    <div class="panel">
+     <div class="heading"><h3><i data-icon="bell"></i><span id="channelTitle">飞书机器人</span></h3><b id="botBadge" class="pill"></b></div>
+     <div id="channelChoice" hidden>
+      <label class="modeSwitch"><span>使用飞书机器人<small>关闭后通过手机系统通知提醒</small></span><input type="checkbox" id="useFeishu" role="switch"></label>
+     </div>
+     <p id="botExplain"></p>
+     <small id="freeMode" hidden>通用版无需激活码。飞书推送只需自己的群机器人，微信入口单独设置。</small>
+     <div id="feishuSetup" hidden>
+      <ol class="steps"><li>打开自己的飞书群，在群设置里的「群机器人」添加自定义机器人。手机没有入口时请用飞书电脑端。</li><li>启用自定义关键词时填写「北理充电助手」。复制该机器人的 Webhook，粘贴到下方。开启签名校验时同时填入签名密钥。</li><li>点「保存设置」，再回到这里测试。请勿把地址或密钥发到群里。</li></ol>
+      <div class="helpLine"><button id="goFeishu" class="link">打开飞书</button><button id="botHelp" class="link">飞书官方教程</button></div>
+      <small>机器人只接收你的监测提醒。通用版不读取群消息，也不使用他人的微信入口。</small>
+     </div>
+     <div id="mobilePair" hidden>
+      <label for="pairCode">旧版设置</label>
+      <div class="row"><input type="password" inputmode="numeric" id="pairCode" maxlength="20" autocomplete="off" placeholder="输入配对码"><button class="primary" id="pair">配对</button></div>
+     </div>
+     <div id="desktopPair" hidden><button class="outline" id="pin">查看手机配对码</button><div id="pinCode" hidden></div></div>
+     <details id="advanced"><summary id="hookLabel">更换机器人</summary><p id="privateHelp">自定义关键词可填「北理充电助手」。更换后，请确认新群只有你本人。</p>
+      <input type="password" autocomplete="off" id="hook" placeholder="粘贴飞书 Webhook 地址"><input type="password" autocomplete="off" id="secret" placeholder="签名密钥（可选）">
+     </details>
+     <button class="primary wide" id="saveRoute" hidden>保存提醒方式</button>
+     <button class="primary wide" id="phonePower" hidden>开始手机监测</button>
+     <button class="outline" id="test">发送测试消息</button>
+    </div>
+    <div class="panel" id="wxPanel" hidden>
+     <div class="heading"><h3>我的微信入口</h3><span id="wxState" class="pill"></span></div>
+     <p>无需绑定即可监测空位。若想点「进微信」直达设备，请在本人微信中打开车充安服务号 → 充电 → 常用设备，点右上角「…」复制链接并粘贴到这里。</p>
+     <button class="link" id="wxOpen">打开微信</button>
+     <input type="password" id="wxUrl" autocomplete="off" placeholder="粘贴我的常用设备链接">
+     <small>只接收车充安的常用设备地址。加密保存在本机，不发给飞书，不要粘贴别人的链接。更换微信账号请重新绑定。</small>
+     <button class="primary wide" id="wxSave">验证并保存</button>
+     <button class="link" id="wxRemove" hidden>移除微信入口</button>
+    </div>
+    <div class="panel" id="phoneAnswer" hidden>
+      <div class="heading"><h3><i data-icon="chat"></i>飞书问答</h3><span class="pill" id="queryBadge"></span></div>
+      <p id="queryStatus"></p>
+      <div id="connectSteps">
+       <p>自定义机器人负责发消息。要在原群打字提问，需要在飞书单独授权手机读群。自动提醒可以先用。</p>
+       <ol class="steps"><li>在飞书确认个人应用，返回这里。</li><li>点「授权读取群消息」，确认后返回。</li></ol>
+       <small>飞书授予的群消息权限覆盖你有权访问的群。本应用代码只查询原来的「充电桩提醒」，仅答复你本人。凭据加密保存在此手机。</small>
+      </div>
+      <button class="primary wide" id="phoneAuth">连接飞书问答</button>
+      <small id="readAt"></small>
+      <button class="outline" id="replyNow" hidden>回答刚才的问题</button>
+      <button class="outline" id="phoneDisconnect" hidden>断开问答</button>
+       <p>在本机飞书「充电桩提醒」里发出问题后，才核实一次。若没有触发，可点通知栏的「回答刚才的问题」。</p>
+       <p>发「附近 硕博公寓」能搜索设备，发「添加 新1」或「添加 #设备编号」能加入监测。</p>
+    </div>
+    <div class="panel" id="assistBlock" hidden>
+       <div class="heading"><h3><i data-icon="chat"></i>飞书问答助手</h3><span id="assistBadge" class="pill"></span></div>
+       <p>开启后，在手机飞书「充电桩提醒」群发问会触发一次核实。待机不读群，关闭助手不影响空位监测和提醒。</p>
+       <small>系统只读权限仅用于飞书问答。不读取微信、输入框或相册，不点击、不截图。</small>
+       <button class="outline wide" id="assist">去系统开启只读助手</button>
+    </div>
+    <div class="panel" id="phoneHealth" hidden>
+      <div class="heading"><h3><i data-icon="bell"></i>后台运行</h3><span id="runBadge" class="pill"></span></div>
+      <p id="bgStatus"></p>
+      <small id="bgTime"></small>
+      <button class="outline" id="recoverWatch" hidden>恢复常驻监测</button>
+      <button class="outline" id="phoneOptions">系统应用设置</button>
+    </div>
+    <div class="panel" id="chatPanel" hidden>
+     <h3><i data-icon="chat"></i>飞书群问答</h3>
+     <p>仅接收你在「充电桩提醒」群发来的充电问题。例如“五教 2 号机还有空位吗”。主动查询不受免打扰限制。</p>
+     <div class="row"><span class="muted" id="chatState"></span><button id="chatSwitch" class="outline">回答一次</button></div>
+     <p>在群里发问后，按「回答一次」只检查最近 3 分钟的新问题。电脑不定时读群。手机已自动回答时无需再按。</p>
+    </div>
+   </div>
+   <div>
+    <div class="panel">
+     <h3><i data-icon="moon"></i>提醒时间</h3>
+     <div class="times"><label>静默开始<input type="time" id="from" value="23:00"></label><span>—</span><label>恢复提醒<input type="time" id="to" value="07:00"></label></div>
+     <p>按北京时间执行。起止相同则全天开启。恢复时有空位就推送汇总，白天发现满位变空会再提醒。</p>
+     <small id="personalNotice" hidden>自动提醒直接发往绑定的单人群，不定时读取群成员。入口含个人信息，请勿加人或转发。</small>
+     <label class="row">检查频率<select id="interval"><option value="60">每分钟</option><option value="120">每 2 分钟</option><option value="300">每 5 分钟</option><option value="600">每 10 分钟</option></select></label>
+     <p>开启后先汇总一次，随后仅在某台从满位变为有空位时提醒。网络异常不会当作满位。</p>
+    </div>
+    <div class="panel" id="devices">
+     <div class="heading"><h3><i data-icon="filter"></i>监测设备</h3><button class="link" id="all">全选</button></div>
+     <div id="choices"></div>
+    </div>
+   </div>
+  </div>
+  <div class="saveTools"><button class="primary" id="save">保存设置</button><button class="plain" id="quit" hidden>退出电脑程序</button></div>
+  <p class="fine" id="warning"></p>
+ </section>
+</main>
+</div><div class="toast" id="toast" role="status" hidden></div>
+</body></html>
