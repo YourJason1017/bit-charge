@@ -1,0 +1,35 @@
+name: HarmonyOS · 原生 HAP 构建与校验
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["harmony/**", ".github/workflows/harmony.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: harmony-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  hap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate native project
+        run: python3 harmony/ci/verify.py --project
+      - name: Prepare the pinned HarmonyOS CLI
+        run: bash harmony/ci/setup-linux.sh
+      - name: Compile the release HAP
+        run: bash harmony/ci/build.sh
+      - name: Validate HAP metadata, bytecode and resources
+        run: python3 harmony/ci/verify.py --package
+      - name: Upload the unsigned HAP and checksums
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BitCharge-HarmonyOS-4.6
+          path: harmony/build/output/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

@@ -27,3 +27,17 @@ node_modules/
 local.properties
 *.dat
 *.sqlite*
+*.p7b
+*.pfx
+*.csr
+*.pem
+*.key
+*.hap
+*.hsp
+*.app
+.hvigor/
+.ohpm/
+oh_modules/
+.preview/
+.cxx/
+.arkui-x/
