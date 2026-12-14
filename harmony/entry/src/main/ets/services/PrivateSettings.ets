@@ -27,21 +27,33 @@ export async function present(slot: string): Promise<boolean> {
   }
 }
 export async function savePrivate(slot: string, text: string): Promise<void> {
-  const fields = query(slot);
-  fields.set(asset.Tag.ACCESSIBILITY, slot === WECHAT ?
-    asset.Accessibility.DEVICE_UNLOCKED : asset.Accessibility.DEVICE_FIRST_UNLOCKED);
-  fields.set(asset.Tag.CONFLICT_RESOLUTION, asset.ConflictResolution.OVERWRITE);
-  fields.set(asset.Tag.SECRET, bytes(text));
-  await asset.add(fields);
+  try {
+    const fields = query(slot);
+    fields.set(asset.Tag.ACCESSIBILITY, slot === WECHAT ?
+      asset.Accessibility.DEVICE_UNLOCKED : asset.Accessibility.DEVICE_FIRST_UNLOCKED);
+    fields.set(asset.Tag.CONFLICT_RESOLUTION, asset.ConflictResolution.OVERWRITE);
+    fields.set(asset.Tag.SECRET, bytes(text));
+    await asset.add(fields);
+  } catch (error) {
+    throw new Error('save private setting');
+  }
 }
 export async function readPrivate(slot: string): Promise<string> {
-  const q = query(slot);
-  q.set(asset.Tag.RETURN_TYPE, asset.ReturnType.ALL);
-  const records = await asset.query(q);
-  if (records.length !== 1) throw new Error('private setting');
-  const raw = records[0].get(asset.Tag.SECRET) as Uint8Array;
-  return buffer.from(raw).toString('utf-8');
+  try {
+    const q = query(slot);
+    q.set(asset.Tag.RETURN_TYPE, asset.ReturnType.ALL);
+    const records = await asset.query(q);
+    if (records.length !== 1) throw new Error('private setting');
+    const raw = records[0].get(asset.Tag.SECRET) as Uint8Array;
+    return buffer.from(raw).toString('utf-8');
+  } catch (error) {
+    throw new Error('read private setting');
+  }
 }
 export async function forgetPrivate(slot: string): Promise<void> {
-  await asset.remove(query(slot));
+  try {
+    await asset.remove(query(slot));
+  } catch (error) {
+    throw new Error('remove private setting');
+  }
 }

@@ -19,6 +19,7 @@ CI 采用 JDK 17 和 [HarmonyOS 命令行工具 6.1.1.280 的社区镜像](https
 
 ```sh
 node harmony/ci/test.mjs
+node harmony/ci/services.mjs
 python3 harmony/ci/verify.py --project
 bash harmony/ci/build.sh
 python3 harmony/ci/verify.py --package
@@ -38,4 +39,4 @@ python3 harmony/ci/verify.py --package
 
 ## 验证范围
 
-CI 从实际 ArkTS 源文件加载纯逻辑，离线检查校区过滤、设备身份、异常数据、静默边界、重新出现空位、双渠道去重和链接校验。不会提交真实机器人消息或访问个人账户。编译成功不代表已经在实体手机上验证通知、延迟调度或微信跨应用跳转。
+CI 从实际 ArkTS 源文件加载纯逻辑，离线检查校区过滤、设备身份、异常数据、静默边界、重新出现空位、双渠道去重和链接校验。服务测试使用内存 SQLite 及模拟系统接口，覆盖定时任务注册、两个通知渠道独立重试和微信跳转流程。不会提交真实机器人消息或访问个人账户。编译成功不代表已经在实体手机上验证通知、延迟调度或微信跨应用跳转。

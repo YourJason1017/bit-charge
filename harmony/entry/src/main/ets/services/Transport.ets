@@ -24,9 +24,13 @@ interface Payload {
   sign?: string;
 }
 function digest(value: string): string {
-  const md = cryptoFramework.createMd('SHA256');
-  md.updateSync({ data: bytes(value) });
-  return buffer.from(md.digestSync().data).toString('hex');
+  try {
+    const md = cryptoFramework.createMd('SHA256');
+    md.updateSync({ data: bytes(value) });
+    return buffer.from(md.digestSync().data).toString('hex');
+  } catch (error) {
+    throw new Error('identity digest');
+  }
 }
 
 // A fresh, in-memory scope per scan, tap or push. No redirects or shared account cookies.
@@ -46,18 +50,27 @@ class Session {
       if (address === BASE + 'getNearDevice.do') headers['Referer'] = BASE + 'siteList.html';
       else if (!robot) headers['X-Requested-With'] = 'XMLHttpRequest';
     }
-    const req = new rcp.Request(address, body ? 'POST' : 'GET', headers, body ? body : undefined,
-      robot ? undefined : this.cookies);
-    const resp = await this.client.fetch(req);
-    if (resp.statusCode !== 200) throw new Error('response');
-    if (!robot && resp.cookies) {
-      for (const c of resp.cookies) {
-        if (/^[a-zA-Z0-9_-]{1,64}$/.test(c.name) && !/[\r\n;]/.test(c.value)) this.cookies[c.name] = c.value;
+    try {
+      const req = new rcp.Request(address, body ? 'POST' : 'GET', headers, body ? body : undefined,
+        robot ? undefined : this.cookies);
+      const resp = await this.client.fetch(req);
+      if (resp.statusCode !== 200) throw new Error('response');
+      if (!robot && resp.cookies) {
+        for (const c of resp.cookies) {
+          const value = c.value;
+          if (typeof value === 'string' && typeof c.name === 'string' &&
+            /^[a-zA-Z0-9_-]{1,64}$/.test(c.name) && !/[\r\n;]/.test(value) &&
+            c.name !== '__proto__' && c.name !== 'constructor' && c.name !== 'prototype') {
+            this.cookies[c.name] = value;
+          }
+        }
       }
+      const content = resp.toString();
+      if (content === null || content.length > 524288) throw new Error('response size');
+      return content;
+    } catch (error) {
+      throw new Error('request failed');
     }
-    const content = resp.toString();
-    if (content === null || content.length > 524288) throw new Error('response size');
-    return content;
   }
   close(): void {
     this.client.close();
@@ -108,12 +121,16 @@ export async function sendRobot(text: string): Promise<void> {
   if (!validRobot(robot.hook)) throw new Error('invalid hook');
   const payload: Payload = { msg_type: 'text', content: { text: text } };
   if (robot.secret.length > 0) {
-    const stamp = String(Math.floor(Date.now() / 1000));
-    const key = cryptoFramework.createSymKeyGenerator('HMAC').convertKeySync({ data: bytes(stamp + '\n' + robot.secret) });
-    const mac = cryptoFramework.createMac('SHA256');
-    mac.initSync(key);
-    payload.timestamp = stamp;
-    payload.sign = buffer.from(mac.doFinalSync().data).toString('base64');
+    try {
+      const stamp = String(Math.floor(Date.now() / 1000));
+      const key = cryptoFramework.createSymKeyGenerator('HMAC').convertKeySync({ data: bytes(stamp + '\n' + robot.secret) });
+      const mac = cryptoFramework.createMac('SHA256');
+      mac.initSync(key);
+      payload.timestamp = stamp;
+      payload.sign = buffer.from(mac.doFinalSync().data).toString('base64');
+    } catch (error) {
+      throw new Error('robot signature');
+    }
   }
   const client = new Session();
   try {

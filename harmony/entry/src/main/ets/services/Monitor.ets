@@ -11,7 +11,7 @@ export interface Settings {
   enabled: boolean;
   feishu: boolean;
 }
-interface State {
+export interface State {
   user: Settings;
   revision: number;
   local: Ledger;
@@ -25,8 +25,12 @@ export const JOB: number = 4612;
 const CHECK_INTERVAL: number = 2 * 60 * 60 * 1000;
 
 export function initial(context: common.Context): Station[] {
-  const data = context.resourceManager.getRawFileContentSync('stations.json');
-  return JSON.parse(buffer.from(data).toString('utf-8')) as Station[];
+  try {
+    const data = context.resourceManager.getRawFileContentSync('stations.json');
+    return JSON.parse(buffer.from(data).toString('utf-8')) as Station[];
+  } catch (error) {
+    throw new Error('catalog unavailable');
+  }
 }
 
 function freshState(stations: Station[]): State {
@@ -66,34 +70,50 @@ export class Monitor {
     const config: relationalStore.StoreConfig = {
       name: 'bit_charge.db', securityLevel: relationalStore.SecurityLevel.S2
     };
-    const db = await relationalStore.getRdbStore(context, config);
-    await db.executeSql('CREATE TABLE IF NOT EXISTS charge (id INTEGER PRIMARY KEY, data TEXT NOT NULL)');
-    await db.executeSql('INSERT OR IGNORE INTO charge VALUES (1, ?)', [JSON.stringify(freshState(initial(context)))]);
-    return new Monitor(db);
+    try {
+      const db = await relationalStore.getRdbStore(context, config);
+      await db.executeSql('CREATE TABLE IF NOT EXISTS charge (id INTEGER PRIMARY KEY, data TEXT NOT NULL)');
+      await db.executeSql('INSERT OR IGNORE INTO charge VALUES (1, ?)', [JSON.stringify(freshState(initial(context)))]);
+      return new Monitor(db);
+    } catch (error) {
+      throw new Error('local database unavailable');
+    }
   }
 
   read(): State {
-    const result = this.store.querySqlSync('SELECT data FROM charge WHERE id = 1');
     try {
-      if (!result.goToFirstRow()) throw new Error('missing settings');
-      return JSON.parse(result.getString(0)) as State;
-    } finally {
-      result.close();
+      const result = this.store.querySqlSync('SELECT data FROM charge WHERE id = 1');
+      try {
+        if (!result.goToFirstRow()) throw new Error('missing settings');
+        return JSON.parse(result.getString(0)) as State;
+      } finally {
+        result.close();
+      }
+    } catch (error) {
+      throw new Error('cannot read local settings');
     }
   }
 
   // Foreground and WorkScheduler use different processes. Keep the transaction
   // short and synchronous, including when claiming the right to post an alert.
   private change(edit: (state: State) => void): State {
-    this.store.beginTransaction();
+    let started = false;
     try {
+      this.store.beginTransaction();
+      started = true;
       const state = this.read();
       edit(state);
       this.store.executeSync('UPDATE charge SET data = ? WHERE id = 1', [JSON.stringify(state)]);
       this.store.commit();
       return state;
     } catch (error) {
-      this.store.rollBack();
+      if (started) {
+        try {
+          this.store.rollBack();
+        } catch (rollbackError) {
+          throw new Error('local transaction interrupted');
+        }
+      }
       throw new Error('settings update');
     }
   }
