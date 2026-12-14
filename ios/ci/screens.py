@@ -1,7 +1,7 @@
 """Keep only our explicitly named offline screenshots. Never upload the full simulator logs."""
 from pathlib import Path
-import json, shutil, subprocess
-root = Path("build/attachments")
+import json, subprocess, sys
+root = Path(sys.argv[1])
 dest = Path("build/output/screenshots")
 dest.mkdir(parents=True, exist_ok=True)
 manifest = json.loads((root / "manifest.json").read_text())
