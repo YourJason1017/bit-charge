@@ -32,6 +32,11 @@ def project():
     require(mod['type'] == 'entry' and mod['mainElement'] == 'EntryAbility', 'entry point')
     require((SRC / mod['abilities'][0]['srcEntry']).is_file(), 'ability missing')
     require({p['name'] for p in mod['requestPermissions']} == {'ohos.permission.INTERNET'}, 'permissions')
+    extension = mod['extensionAbilities'][0]
+    require(extension['type'] == 'workScheduler' and not extension['exported'], 'scheduler exposure')
+    require((SRC / extension['srcEntry']).is_file(), 'missing worker')
+    sites = read(SRC / 'resources/rawfile/stations.json')
+    require(len(sites) == 9 and len({s['hash'] for s in sites}) == len(sites), 'station catalog')
     for page in read(SRC / 'resources/base/profile/main_pages.json')['src']:
         require((SRC / 'ets' / (page + '.ets')).is_file(), 'missing page')
     require((ROOT / 'AppScope/resources/base/media/app_icon.png').read_bytes().startswith(b'\x89PNG'), 'icon')
@@ -51,7 +56,13 @@ def inspect(path, expected):
         require(mod['name'] == 'entry' and mod['type'] == 'entry', 'entry module')
         require('EntryAbility' in [v['name'] for v in mod['abilities']], 'entry ability')
         require({p['name'] for p in mod.get('requestPermissions', [])} == {'ohos.permission.INTERNET'}, 'permissions')
-        require(not app.get('debug', False), 'debug build')
+        require(not app.get('debug', False) and app.get('buildMode') == 'release', 'debug build')
+        require(app['compileSdkType'] == 'HarmonyOS' and app['minAPIVersion'] == 50000012, 'SDK')
+        require(mod['mainElement'] == 'EntryAbility' and mod['deliveryWithInstall'], 'entry lifecycle')
+        require(any(e['name'] == 'RefreshAbility' and e['type'] == 'workScheduler'
+                    and not e.get('exported') for e in mod['extensionAbilities']), 'scheduler')
+        require(json.loads(z.read('resources/rawfile/stations.json')) ==
+                read(SRC / 'resources/rawfile/stations.json'), 'embedded catalog')
         require({'phone', 'tablet'}.issubset(mod['deviceTypes']), 'device types')
         abc = z.read('ets/modules.abc')
         require(abc.startswith(b'PANDA\x00\x00\x00') and len(abc) > 1024, 'compiled Ark bytecode')

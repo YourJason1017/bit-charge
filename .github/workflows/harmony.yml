@@ -19,6 +19,10 @@ jobs:
           persist-credentials: false
       - name: Validate native project
         run: python3 harmony/ci/verify.py --project
+      - name: Test offline ArkTS logic
+        run: |
+          node24=$(find "$RUNNER_TOOL_CACHE/node" -path '*/24.*/x64/bin/node' -type f | sort -V | tail -1)
+          "${node24:-node}" harmony/ci/test.mjs
       - name: Prepare the pinned HarmonyOS CLI
         run: bash harmony/ci/setup-linux.sh
       - name: Compile the release HAP
