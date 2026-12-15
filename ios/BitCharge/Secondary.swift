@@ -136,7 +136,7 @@ struct SettingsView: View {
                     }
                     if !model.backgroundNote.isEmpty { Text(model.backgroundNote).font(.footnote).foregroundStyle(.secondary) }
                 } header:{ Text("监测") } footer:{
-                    Text("后台刷新由 iOS 安排，不能保证按分钟执行。首次发现空位、满位后再次有空位、静默结束后仍有空位时提醒。")
+                    Text("后台刷新由系统安排，不能保证按分钟执行。首次发现空位、满位后再次有空位、静默结束后仍有空位时提醒。")
                 }
                 Section {
                     DatePicker("静默开始",selection:minutes(true),displayedComponents:.hourAndMinute)

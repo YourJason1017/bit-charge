@@ -144,7 +144,7 @@ final class Model: ObservableObject {
         preferences.monitoring = true
         ledger = DeliveryLedger()
         deliveryError = ""
-        record("已开启监测",preferences.feishu ? "通过飞书机器人提醒" : "通过 iPhone 通知提醒")
+        record("已开启监测",preferences.feishu ? "通过飞书机器人提醒" : "通过本机通知提醒")
         schedule()
         _ = await refresh(force:true)
     }

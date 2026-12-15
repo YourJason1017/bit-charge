@@ -1,10 +1,10 @@
 # 北理充电 · iOS
 
-原生 SwiftUI 客户端，面向 iOS 16.0 及以上的 iPhone，无第三方运行时依赖。无需 Scriptable、电脑常开或自建服务器。签名和运行平台的要求见下文。
+原生 SwiftUI 客户端，支持 iOS 16.0 及以上的 iPhone 和 iPadOS 16.0 及以上的 iPad，无第三方运行时依赖。无需 Scriptable、电脑常开或自建服务器。签名和运行平台的要求见下文。
 
 ## 开发与测试
 
-用 Mac 上的 Xcode 打开 `BitCharge.xcodeproj`，选择共享方案 `BitCharge` 和 iPhone 模拟器，按 Run 即可。真机调试先选择自己的签名团队，设置可用的 Bundle ID。改 Bundle ID 时保持 App 与 UI 测试目标一致，并核对测试脚本中的标识符。请不要提交签名材料或真实的个人配置。
+用 Mac 上的 Xcode 打开 `BitCharge.xcodeproj`，选择共享方案 `BitCharge` 和 iPhone 或 iPad 模拟器，按 Run 即可。真机调试先选择自己的签名团队，设置可用的 Bundle ID。改 Bundle ID 时保持 App 与 UI 测试目标一致，并核对测试脚本中的标识符。请不要提交签名材料或真实的个人配置。
 
 在仓库根目录，使用与 [GitHub Actions](../.github/workflows/ios.yml) 一致的命令。
 
@@ -13,6 +13,7 @@ bash ios/ci/test.sh
 bash ios/ci/build.sh
 ```
 
+- 通用 IPA 会校验签名前的设备类型、最低系统、二进制架构和 iPad 方向配置。常规构建测试 iPhone 和 iPad。旧版本模拟器可手动运行 [iPad 兼容性测试](../.github/workflows/ios-compat.yml)，按需从苹果下载指定运行时。
 - 逻辑测试只用本地样例，涵盖校区过滤、状态解析、静默时间、恢复提醒、去重、微信入口校验和飞书签名。
 - UI 测试通过 Debug 模拟器专用参数加载离线样例。只操作模拟器，不访问用户的微信、飞书或相册。Release 应用不含这套演示数据。
 - 工作流在 `main` 分支的 iOS 或工作流代码更新时触发，也可以手动启动。标准 macOS 运行器不需要自己的 Mac。它只编译与测试，不执行持续监控。
@@ -20,11 +21,11 @@ bash ios/ci/build.sh
 
 | 文件 | 用途 |
 | --- | --- |
-| `BitCharge-iOS-4.6-unsigned.ipa` | iPhone 真机架构的未签名构建。不能直接在 iPhone 上安装，也不能直接作为 TestFlight 构建上传。 |
+| `BitCharge-iOS-4.6-unsigned.ipa` | iPhone 和 iPad 共用的 arm64 未签名构建。真机上安装前需要签名，也不能直接作为 TestFlight 构建上传。 |
 | `BitCharge-iOS-4.6-simulator.zip` | 给有 Mac 和 Xcode 的测试者。解压所得 .app 仅适用于 iPhone 模拟器。 |
 | `screenshots/` | 模拟数据下的界面检查图片，不代表实际空位。 |
 
-模拟器测试者先在 Xcode 启动 iPhone 模拟器，再在解压工作流产物后的目录运行以下命令。也可以把解压后的 `BitCharge.app` 拖到已启动的模拟器。
+模拟器测试者先在 Xcode 启动 iPhone 或 iPad 模拟器，再在解压工作流产物后的目录运行以下命令。也可以把解压后的 `BitCharge.app` 拖到已启动的模拟器。
 
 ```sh
 ditto -x -k BitCharge-iOS-4.6-simulator.zip Simulator
@@ -32,7 +33,9 @@ xcrun simctl install booted Simulator/BitCharge.app
 xcrun simctl launch booted cn.campus.bitpower
 ```
 
-若要向普通 iPhone 用户发放测试版，请在自己的 [Apple 开发者团队](https://developer.apple.com/documentation/xcode/distributing-apps-to-your-development-devices) 下配置签名，归档并使用符合要求的分发方式。通过 [TestFlight](https://developer.apple.com/cn/testflight/) 外测需要在 App Store Connect 配置相应 App，提交签名构建并完成外部测试审核。
+如果只在自己的设备测试，可用免费 Apple 账户在 Xcode 中选择个人团队，不必上架。免费描述文件有效期为七天，过期后需要重新签名安装。详见[苹果开发者账户说明](https://developer.apple.com/cn/help/account/basics/about-your-developer-account/)。
+
+若要向普通 iPhone 和 iPad 用户发放测试版，请在自己的 [Apple 开发者团队](https://developer.apple.com/documentation/xcode/distributing-apps-to-your-development-devices) 下配置签名，归档并使用符合要求的分发方式。通过 [TestFlight](https://developer.apple.com/cn/testflight/) 外测需要在 App Store Connect 配置相应 App，提交签名构建并完成外部测试审核。
 
 ## 使用
 

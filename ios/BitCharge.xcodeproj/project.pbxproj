@@ -192,9 +192,9 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = "Automatic";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				CURRENT_PROJECT_VERSION = "11";
+				CURRENT_PROJECT_VERSION = "12";
 				MARKETING_VERSION = "4.6";
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = "NO";
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
@@ -211,9 +211,9 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = "Automatic";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				CURRENT_PROJECT_VERSION = "11";
+				CURRENT_PROJECT_VERSION = "12";
 				MARKETING_VERSION = "4.6";
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = "NO";
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
@@ -236,9 +236,9 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = "Automatic";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				CURRENT_PROJECT_VERSION = "11";
+				CURRENT_PROJECT_VERSION = "12";
 				MARKETING_VERSION = "4.6";
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = "NO";
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks", );
@@ -253,9 +253,9 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = "Automatic";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				CURRENT_PROJECT_VERSION = "11";
+				CURRENT_PROJECT_VERSION = "12";
 				MARKETING_VERSION = "4.6";
-				TARGETED_DEVICE_FAMILY = "1";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = "NO";
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks", );

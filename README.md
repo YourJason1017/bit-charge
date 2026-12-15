@@ -8,15 +8,15 @@
 | 平台 | 从这里开始 | 构建与运行 |
 | --- | --- | --- |
 | Android | [android/](android/) | Android 8 及以上，Java、本地 WebView 界面、Android SDK 和 Python 构建脚本 |
-| iOS | [ios/](ios/) | iOS 16 及以上，原生 SwiftUI、Xcode 工程、GitHub Actions macOS 编译和模拟器测试 |
+| iOS | [ios/](ios/) | iOS 和 iPadOS 16 及以上，原生 SwiftUI、Xcode 工程、GitHub Actions macOS 编译和模拟器测试 |
 | HarmonyOS 原生鸿蒙 | [harmony/](harmony/) | HarmonyOS 5.0 及以上，ArkTS、ArkUI、Hvigor，GitHub Actions 在 Linux 上编译并校验 HAP |
 
 ## iOS 测试文件在哪里
 
 在 [Actions](https://github.com/YourJason1017/bit-charge/actions/workflows/ios.yml) 中选择成功的构建，在 Artifacts 下载 `BitCharge-iOS-4.6`。需要登录 GitHub。解压后请按目标选择文件。
 
-- **有 Mac 和 Xcode** 的测试者可以把模拟器 ZIP 解压出的 `BitCharge.app` 拖入已启动的 iPhone 模拟器。
-- **需要在 iPhone 上安装** 的开发者，请用自己的团队对 App 签名。当前导出的 `unsigned.ipa` 是真机架构的未签名构建，无法直接在 iPhone 上安装。给普通用户测试可使用签名构建和 TestFlight。
+- **有 Mac 和 Xcode** 的测试者可以把模拟器 ZIP 解压出的 `BitCharge.app` 拖入已启动的 iPhone 或 iPad 模拟器。
+- **需要在 iPhone 或 iPad 上安装** 的开发者，请用自己的团队对 App 签名。当前导出的 `unsigned.ipa` 是两类设备共用的未签名构建，真机安装需要签名。给普通用户测试可使用签名构建和 TestFlight。
 
 构建环境只在代码更新和手动构建时运行。空位查询由用户设备发起，不需要将个人配置放进仓库。
 

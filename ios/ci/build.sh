@@ -42,6 +42,7 @@ if [[ "$phase" == "all" || "$phase" == "device" ]]; then
     ditto "$app" "$root/ipa/Payload/BitCharge.app"
     (cd "$root/ipa" && ditto -c -k --norsrc --keepParent Payload "$out/BitCharge-iOS-4.6-unsigned.ipa")
     unzip -tq "$out/BitCharge-iOS-4.6-unsigned.ipa"
+    python3 ci/verify_ipa.py "$out/BitCharge-iOS-4.6-unsigned.ipa"
 fi
 
 if [[ "$phase" == "all" || "$phase" == "simulator" ]]; then
@@ -52,7 +53,7 @@ if [[ "$phase" == "all" || "$phase" == "simulator" ]]; then
     xcrun vtool -show-build "$sim/BitCharge" | tee "$root/logs/simulator-platform.txt"
     grep -Eq 'platform +IOSSIMULATOR$' "$root/logs/simulator-platform.txt"
     ditto -c -k --norsrc --keepParent "$sim" "$out/BitCharge-iOS-4.6-simulator.zip"
-    (cd "$out" && shasum -a 256 *.ipa *.zip > SHA256.txt)
+    (cd "$out" && shopt -s nullglob && shasum -a 256 *.ipa *.zip > SHA256.txt)
     cat "$out/SHA256.txt"
 fi
 

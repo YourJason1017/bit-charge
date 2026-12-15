@@ -10,32 +10,50 @@ concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  build:
+  universal:
+    name: ${{ matrix.device }} · universal app
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone, iPad]
     runs-on: macos-latest
-    timeout-minutes: 42
+    timeout-minutes: 48
+    env:
+      SIM_DEVICE: ${{ matrix.device }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Offline tests
         run: bash ios/ci/test.sh
-      - name: Compile unsigned iPhone IPA
+      - name: Compile and validate the unsigned iPhone and iPad IPA
+        if: matrix.device == 'iPhone'
         timeout-minutes: 9
         run: bash ios/ci/build.sh device
       - name: Compile Simulator app
         timeout-minutes: 9
         run: bash ios/ci/build.sh simulator
-      - name: Boot iPhone Simulator and launch the Release build
-        timeout-minutes: 15
+      - name: Launch the packaged Release build on the selected simulator
+        timeout-minutes: 17
         run: bash ios/ci/build.sh boot
-      - name: Exercise controls and collect offline screenshots
-        timeout-minutes: 16
+      - name: Exercise controls and capture offline UI
+        timeout-minutes: 17
         run: bash ios/ci/build.sh ui
       - name: Store verified packages and demo screenshots
+        if: matrix.device == 'iPhone'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: BitCharge-iOS-4.6
           path: ios/build/output/
           if-no-files-found: error
           retention-days: 14
+          compression-level: 0
+      - name: Keep verified demo screenshots
+        if: matrix.device == 'iPad'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BitCharge-iPad-current-screens
+          path: ios/build/output/screenshots/
+          if-no-files-found: error
+          retention-days: 7
           compression-level: 0

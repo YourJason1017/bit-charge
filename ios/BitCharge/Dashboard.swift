@@ -62,6 +62,10 @@ struct Dashboard: View {
     @EnvironmentObject private var model: Model
     @State private var changing = false
     @Environment(\.dynamicTypeSize) private var type
+    private var columns: [GridItem] {
+        if type.isAccessibilitySize { return [GridItem(.flexible())] }
+        return [GridItem(.adaptive(minimum:340), spacing:14, alignment:.top)]
+    }
     private var items: [Reading] {
         model.readings.filter { row in
             switch model.filter {
@@ -114,12 +118,14 @@ struct Dashboard: View {
                         }
                     }.padding(32)
                 } else {
-                    ForEach(items) { reading in StationCard(reading:reading) }
+                    LazyVGrid(columns:columns, alignment:.leading, spacing:14) {
+                        ForEach(items) { reading in StationCard(reading:reading) }
+                    }
                     Text("仅统计已核实的在线设备。请在车充安小程序复核。")
                         .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.bottom,12)
                 }
             }
-            .padding(.horizontal,18).padding(.vertical,14).frame(maxWidth:680)
+            .padding(.horizontal,18).padding(.vertical,14).frame(maxWidth:type.isAccessibilitySize ? 700 : 1100)
             .frame(maxWidth:.infinity)
         }
         .background(Color.canvas.ignoresSafeArea())
@@ -143,7 +149,8 @@ struct Dashboard: View {
             ZStack(alignment:.leading) {
                 if !type.isAccessibilitySize {
                     GeometryReader { geometry in
-                        Image("Campus").resizable().scaledToFit().frame(width:geometry.size.width * 0.60)
+                        Image("Campus").resizable().scaledToFit()
+                            .frame(width:min(geometry.size.width * 0.60, 340),height:geometry.size.height,alignment:.trailing)
                             .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.trailing).offset(x:16)
                             .accessibilityHidden(true)
                     }
