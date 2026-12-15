@@ -35,10 +35,22 @@ jobs:
         run: bash ios/ci/compat.sh
       - name: Use Xcode 16.2 for the iPadOS 16 test runner
         if: matrix.major == 16
+        timeout-minutes: 18
         run: |
           # Xcode 16.4 can launch the app but its XCTest runner can stall before the first test on 16.4.
+          # Xcode 16.2 requires its own baseline platform even when testing an older runtime.
+          # SIM_MAJOR still pins both boot and UI tests to the requested iPadOS 16 simulator.
+          if ! xcrun simctl list runtimes available | grep -q '^iOS 18\.2 '; then
+            df -h .
+            mkdir -p ios/build/logs
+            if ! xcodebuild -downloadPlatform iOS -buildVersion 18.2 > ios/build/logs/platform.log 2>&1; then
+              tr '\r' '\n' < ios/build/logs/platform.log | tail -12 | cut -c 1-260
+              exit 1
+            fi
+          fi
           export DEVELOPER_DIR=/Applications/Xcode_16.2.app/Contents/Developer
           xcodebuild -version
+          xcrun simctl list runtimes available | grep '^iOS 18\.2 '
           xcrun simctl list runtimes available | grep '^iOS 16\.'
           echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
       - name: Compile Simulator app
