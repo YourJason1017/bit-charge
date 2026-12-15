@@ -22,7 +22,7 @@ bash ios/ci/build.sh
 | 文件 | 用途 |
 | --- | --- |
 | `BitCharge-iOS-4.6-unsigned.ipa` | iPhone 和 iPad 共用的 arm64 未签名构建。真机上安装前需要签名，也不能直接作为 TestFlight 构建上传。 |
-| `BitCharge-iOS-4.6-simulator.zip` | 给有 Mac 和 Xcode 的测试者。解压所得 .app 仅适用于 iPhone 模拟器。 |
+| `BitCharge-iOS-4.6-simulator.zip` | 给有 Mac 和 Xcode 的测试者。解压所得 .app 可在 iPhone 或 iPad 模拟器中运行，无法安装到真机。 |
 | `screenshots/` | 模拟数据下的界面检查图片，不代表实际空位。 |
 
 模拟器测试者先在 Xcode 启动 iPhone 或 iPad 模拟器，再在解压工作流产物后的目录运行以下命令。也可以把解压后的 `BitCharge.app` 拖到已启动的模拟器。
@@ -34,6 +34,8 @@ xcrun simctl launch booted cn.campus.bitpower
 ```
 
 如果只在自己的设备测试，可用免费 Apple 账户在 Xcode 中选择个人团队，不必上架。免费描述文件有效期为七天，过期后需要重新签名安装。详见[苹果开发者账户说明](https://developer.apple.com/cn/help/account/basics/about-your-developer-account/)。
+
+只有 Windows 电脑时，可自行评估第三方开源工具 [iloader](https://iloader.app/)。它需要安装 [Windows 版 iTunes](https://www.apple.com/itunes/download/win64)，并会处理 Apple 账户登录信息。确认信任该工具后，用 USB 连接并解锁自己的设备，选择“导入 IPA”，使用本人的账户签名安装。不要把密码、验证码或配对文件交给他人。若系统要求开启[开发者模式](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)，请先了解安全影响。
 
 若要向普通 iPhone 和 iPad 用户发放测试版，请在自己的 [Apple 开发者团队](https://developer.apple.com/documentation/xcode/distributing-apps-to-your-development-devices) 下配置签名，归档并使用符合要求的分发方式。通过 [TestFlight](https://developer.apple.com/cn/testflight/) 外测需要在 App Store Connect 配置相应 App，提交签名构建并完成外部测试审核。
 
