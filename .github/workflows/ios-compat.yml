@@ -33,6 +33,14 @@ jobs:
       - name: Check the requested runtime and select an iPad
         timeout-minutes: 20
         run: bash ios/ci/compat.sh
+      - name: Use Xcode 16.2 for the iPadOS 16 test runner
+        if: matrix.major == 16
+        run: |
+          # Xcode 16.4 can launch the app but its XCTest runner can stall before the first test on 16.4.
+          export DEVELOPER_DIR=/Applications/Xcode_16.2.app/Contents/Developer
+          xcodebuild -version
+          xcrun simctl list runtimes available | grep '^iOS 16\.'
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
       - name: Compile Simulator app
         timeout-minutes: 9
         run: bash ios/ci/build.sh simulator
@@ -42,6 +50,22 @@ jobs:
       - name: Exercise controls and capture offline UI
         timeout-minutes: 17
         run: bash ios/ci/build.sh ui
+      - name: Summarize simulator crash reasons without publishing logs
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          reports = Path.home() / "Library/Logs/DiagnosticReports"
+          for path in sorted(reports.glob("BitCharge*.ips"))[-5:]:
+              try:
+                  body = json.loads(path.read_text().split("\n", 1)[1])
+                  reason = body.get("termination", {})
+                  print(body.get("procName"), body.get("exception", {}).get("type"),
+                        reason.get("namespace"), reason.get("code"), reason.get("indicator"))
+              except (ValueError, IndexError, OSError):
+                  continue
+          PY
       - name: Keep verified demo screenshots
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
