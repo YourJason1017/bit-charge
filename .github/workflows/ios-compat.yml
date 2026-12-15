@@ -1,20 +1,74 @@
-name: iPadOS · 旧版兼容性测试
+name: iOS 与 iPadOS · 兼容性测试
 on:
   workflow_dispatch:
     inputs:
       target:
         type: choice
-        description: iPadOS major version
+        description: Priority iPhone and iPad matrix, or legacy iPadOS major version
         required: true
-        default: all
-        options: ['all', '16', '17', '18']
+        default: priority
+        options: ['priority', 'all', '16', '17', '18']
 permissions:
   contents: read
 concurrency:
   group: ipad-compat-${{ github.ref }}-${{ inputs.target }}
   cancel-in-progress: true
 jobs:
+  priority:
+    if: inputs.target == 'priority'
+    name: ${{ matrix.model }} · ${{ matrix.major }}.${{ matrix.minor }} · ${{ matrix.appearance }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - { id: iPhone-18-SE, family: iPhone, model: 'iPhone SE (3rd generation)', major: 18, minor: 6, host: macos-15, appearance: light }
+          - { id: iPhone-18-Max, family: iPhone, model: 'iPhone 16 Pro Max', major: 18, minor: 6, host: macos-15, appearance: dark, font: extra-extra-large }
+          - { id: iPhone-26-SE, family: iPhone, model: 'iPhone SE (3rd generation)', major: 26, minor: 0, host: macos-15, appearance: dark }
+          - { id: iPad-26-mini, family: iPad, model: 'iPad mini (A17 Pro)', major: 26, minor: 0, host: macos-15, appearance: dark }
+          - { id: iPhone-26-Max, family: iPhone, model: 'iPhone 17 Pro Max', major: 26, minor: 5, host: macos-26, appearance: dark, font: extra-extra-large }
+          - { id: iPad-26-Pro, family: iPad, model: 'iPad Pro 13-inch (M5)', major: 26, minor: 5, host: macos-26, appearance: light }
+          - { id: iPhone-18-base, family: iPhone, model: 'iPhone 16', major: 18, minor: 0, host: macos-15, appearance: light }
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 55
+    env:
+      SIM_DEVICE: ${{ matrix.family }}
+      SIM_MODEL: ${{ matrix.model }}
+      SIM_MAJOR: ${{ matrix.major }}
+      SIM_MINOR: ${{ matrix.minor }}
+      SIM_APPEARANCE: ${{ matrix.appearance }}
+      SIM_TEXT: ${{ matrix.font || 'large' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use Xcode 26 on macOS 15
+        if: matrix.host == 'macos-15'
+        run: echo "DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer" >> "$GITHUB_ENV"
+      - name: Confirm the exact runtime and model
+        timeout-minutes: 16
+        run: bash ios/ci/compat.sh
+      - name: Test vacancy and delivery rules
+        run: bash ios/ci/test.sh
+      - name: Package the simulator app
+        timeout-minutes: 9
+        run: bash ios/ci/build.sh simulator
+      - name: Launch the packaged Release build
+        timeout-minutes: 17
+        run: bash ios/ci/build.sh boot
+      - name: Test offline controls and state transitions
+        timeout-minutes: 17
+        run: bash ios/ci/build.sh ui
+      - name: Keep verified demo screenshots
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BitCharge-${{ matrix.id }}-screens
+          path: ios/build/output/screenshots/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
   legacy:
+    if: inputs.target != 'priority'
     name: iPadOS ${{ matrix.major }}
     strategy:
       fail-fast: false

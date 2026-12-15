@@ -67,7 +67,12 @@ if [[ "$phase" == "all" || "$phase" == "boot" ]]; then
         echo "Choose a clean test simulator. An existing installation was left untouched."
         exit 1
     fi
-    xcrun simctl ui "$udid" appearance light
+    xcrun simctl ui "$udid" appearance "${SIM_APPEARANCE:-light}"
+    if [[ -n "${SIM_TEXT:-}" ]]; then
+        xcrun simctl ui "$udid" content_size "$SIM_TEXT"
+    fi
+    xcrun simctl ui "$udid" appearance
+    xcrun simctl ui "$udid" content_size
     # Exercise the exact ZIP given to testers, preserving permissions and the simulator code signature.
     unpacked=$(mktemp -d "$root/installed.XXXXXX")
     ditto -x -k "$out/BitCharge-iOS-4.6-simulator.zip" "$unpacked"
